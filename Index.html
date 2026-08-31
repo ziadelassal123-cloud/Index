@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Terminal</title>
+
+    <style>
+        body {
+            background: #000;
+            color: #00ff00;
+            font-family: monospace;
+            padding: 20px;
+            font-size: 15px;
+        }
+
+        #terminal {
+            white-space: pre-wrap;
+        }
+
+        .warning {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="terminal"></div>
+
+<script>
+
+const lines = [
+    "[+] Establishing secure connection...",
+    "[+] Target device detected",
+    "[+] Analyzing network...",
+    "[+] Scanning ports...",
+    "[+] Firewall detected",
+    "[+] Bypassing firewall...",
+    "[+] Access granted",
+    "[+] Downloading system data...",
+    "[+] Downloading photos...",
+    "[+] Downloading messages...",
+    "[+] Downloading contacts...",
+    "[+] Downloading backups..."
+];
+
+let terminal = document.getElementById("terminal");
+let i = 0;
+
+function typeLine() {
+
+    if (i < lines.length) {
+
+        terminal.innerHTML += lines[i] + "\n";
+
+        i++;
+
+        setTimeout(typeLine, 900);
+
+    } else {
+
+        terminal.innerHTML += "\n";
+
+        terminal.innerHTML +=
+            "████████████████████ 100%\n\n";
+
+        terminal.innerHTML +=
+            '<span class="warning">⚠ SYSTEM COMPROMISED ⚠</span>\n';
+
+        setTimeout(() => {
+
+            terminal.innerHTML += "271 Files Denied! \n";
+            terminal.innerHTML += "Access Granted For ~1 MINUTE +- 15 SECONDS";
+
+        }, 2000);
+    }
+}
+
+typeLine();
+
+</script>
+
+</body>
+</html>
